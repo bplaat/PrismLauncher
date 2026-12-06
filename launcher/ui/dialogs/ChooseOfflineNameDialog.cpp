@@ -21,6 +21,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 
+#include "minecraft/auth/AuthFlow.h"
 #include "ui_ChooseOfflineNameDialog.h"
 
 ChooseOfflineNameDialog::ChooseOfflineNameDialog(const QString& message, QWidget* parent)
@@ -44,6 +45,18 @@ ChooseOfflineNameDialog::ChooseOfflineNameDialog(const QString& message, QWidget
 ChooseOfflineNameDialog::~ChooseOfflineNameDialog()
 {
     delete ui;
+}
+
+MinecraftAccountPtr ChooseOfflineNameDialog::newAccount(QWidget* parent)
+{
+    ChooseOfflineNameDialog dialog(tr("Please enter your desired username to add your offline account."), parent);
+    if (dialog.exec() != QDialog::Accepted) {
+        return nullptr;
+    }
+
+    auto account = MinecraftAccount::createOffline(dialog.getUsername());
+    account->login()->start();
+    return account;
 }
 
 QString ChooseOfflineNameDialog::getUsername() const

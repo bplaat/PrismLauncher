@@ -399,11 +399,11 @@ void VersionPage::on_actionChange_version_triggered()
 
 void VersionPage::on_actionDownload_All_triggered()
 {
-    if (!APPLICATION->accounts()->anyAccountIsValid()) {
-        CustomMessageBox::selectable(this, tr("Error"),
-                                     tr("Cannot download Minecraft or update instances unless you have at least "
-                                        "one account added.\nPlease add a Microsoft account."),
-                                     QMessageBox::Warning)
+    if (!APPLICATION->accounts()->hasPlayableAccount()) {
+        CustomMessageBox::selectable(
+            this, tr("Error"),
+            tr("Add an offline account or a Microsoft account that owns Minecraft to download Minecraft or update instances."),
+            QMessageBox::Warning)
             ->show();
         return;
     }

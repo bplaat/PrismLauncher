@@ -569,10 +569,10 @@ void AccountList::setListFilePath(QString path, bool autosave)
     m_autosave = autosave;
 }
 
-bool AccountList::anyAccountIsValid()
+bool AccountList::hasPlayableAccount() const
 {
-    for (auto account : m_accounts) {
-        if (account->ownsMinecraft()) {
+    for (const auto& account : m_accounts) {
+        if (account->accountType() == AccountType::Offline || account->ownsMinecraft()) {
             return true;
         }
     }

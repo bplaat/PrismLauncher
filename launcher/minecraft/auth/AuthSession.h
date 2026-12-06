@@ -25,6 +25,8 @@ struct AuthSession {
     QString user_type;
     // the actual launch mode for this session
     LaunchMode launchMode;
+    // a regular launch can download game files even when using a local account
+    bool allowDownloads = true;
 };
 
 using AuthSessionPtr = std::shared_ptr<AuthSession>;
